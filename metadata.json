@@ -1,0 +1,6 @@
+{
+  "name": "1F 六條路線導覽",
+  "description": "展館 1F 互動式六條路線導覽系統，提供 E 展區與吸菸區路徑指引、內建建築平面示意圖、自訂原圖上傳、獨立 HTML 匯出與可列印 QR Code 導視牌生成器。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

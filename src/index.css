@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+:root {
+  --surface-canvas: #f4f6f9;
+  --surface-card: #ffffff;
+  --surface-subtle: #eef2f6;
+  --border-hairline: #dce3ec;
+  --ink-primary: #102a43;
+  --ink-secondary: #486581;
+  --ink-muted: #627d98;
+  --accent-blue: #075fbd;
+  --accent-blue-hover: #054b96;
+  --accent-red: #df243b;
+  --zone-e-purple: #6d4aff;
+  --zone-f-blue: #2563eb;
+  --zone-smoking-orange: #ea580c;
+  --notice-bg: #fff8e6;
+  --notice-border: #f1d48a;
+  --notice-ink: #6e4e06;
+  --font-sans: "Noto Sans TC", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--surface-canvas);
+    color: var(--ink-primary);
+    overflow-x: clip;
+  }
+
+  button,
+  a,
+  input,
+  label[role="button"] {
+    outline-color: #f59e0b;
+  }
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes routeDraw {
+  from {
+    stroke-dashoffset: var(--route-length, 1600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes arrowFadeIn {
+  0%,
+  72% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.route-line-animate {
+  stroke-dasharray: var(--route-length, 1600);
+  stroke-dashoffset: var(--route-length, 1600);
+  animation: routeDraw 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.route-halo-animate {
+  stroke-dasharray: var(--route-length, 1600);
+  stroke-dashoffset: var(--route-length, 1600);
+  animation: routeDraw 950ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.route-end-badge-animate {
+  animation: arrowFadeIn 1050ms ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-line-animate,
+  .route-halo-animate,
+  .route-end-badge-animate {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
+
+/* Architectural Print Styles */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body.print-qr-mode {
+    background: #ffffff !important;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #102a43 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .print-map-frame {
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    overflow: visible !important;
+    transform: none !important;
+  }
+
+  .print-map-inner {
+    transform: none !important;
+  }
+
+  .print-qr-grid {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 8mm !important;
+  }
+
+  .print-qr-card {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    border: 1px solid #94a3b8 !important;
+    padding: 5mm !important;
+  }
+
+  .route-line-animate,
+  .route-halo-animate,
+  .route-end-badge-animate {
+    animation: none !important;
+    stroke-dasharray: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+  }
+}
+
+.print-only {
+  display: none;
+}
