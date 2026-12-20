@@ -38,7 +38,9 @@ export default function App() {
     '目前使用內建 1F 建築比例示意圖。如需使用現場照片，請點選「選取原圖」。',
   );
   const [animEnabled, setAnimEnabled] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return true;
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') {
+      return true;
+    }
     return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   });
 
